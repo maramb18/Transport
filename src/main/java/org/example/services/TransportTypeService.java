@@ -1,0 +1,66 @@
+package org.example.services;
+
+import org.example.entities.TransportType;
+import org.example.utils.DatabaseConnection;
+
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
+/** Service for TransportType (simplified). */
+public class TransportTypeService {
+
+    public List<TransportType> lister() {
+        List<TransportType> types = new ArrayList<>();
+        String sql = "SELECT * FROM transport_type";
+        try (Connection conn = DatabaseConnection.getConnection();
+                Statement stmt = conn.createStatement();
+                ResultSet rs = stmt.executeQuery(sql)) {
+            while (rs.next()) {
+                types.add(new TransportType(
+                        rs.getInt("idType"),
+                        rs.getString("nom"),
+                        rs.getDouble("prixDepart")));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return types;
+    }
+
+    public void ajouter(TransportType type) {
+        String sql = "INSERT INTO transport_type (nom, prixDepart) VALUES (?, ?)";
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, type.getNom());
+            pstmt.setDouble(2, type.getPrixDepart());
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void modifier(TransportType type) {
+        String sql = "UPDATE transport_type SET nom = ?, prixDepart = ? WHERE idType = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, type.getNom());
+            pstmt.setDouble(2, type.getPrixDepart());
+            pstmt.setInt(3, type.getIdType());
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public void supprimer(int idType) {
+        String sql = "DELETE FROM transport_type WHERE idType = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, idType);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+}

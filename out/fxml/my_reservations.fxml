@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import java.net.URL?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.controllers.MyReservationsController"
+            style="-fx-background-color: #f8fafc;">
+
+    <stylesheets>
+        <URL value="@../css/style.css" />
+    </stylesheets>
+
+    <!-- Header -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="header">
+            <Button text="← Retour" onAction="#goBack" styleClass="button-secondary"/>
+            <Label text="📝 Mes Réservations" styleClass="header-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Déconnexion" onAction="#handleLogout" styleClass="button-secondary"/>
+        </HBox>
+    </top>
+
+    <!-- Reservations Table -->
+    <center>
+        <VBox spacing="20" style="-fx-padding: 30;">
+            
+            <Label text="Vos réservations actives" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1e3a8a;"/>
+
+            <TableView fx:id="reservationTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                    <TableColumn fx:id="colType" text="Type" prefWidth="100"/>
+                    <TableColumn fx:id="colCompagnie" text="Compagnie" prefWidth="180"/>
+                    <TableColumn fx:id="colNumero" text="Numéro" prefWidth="120"/>
+                    <TableColumn fx:id="colCapacite" text="Capacité" prefWidth="80"/>
+                    <TableColumn fx:id="colDate" text="Date Réservation" prefWidth="180"/>
+                    <TableColumn fx:id="colStatut" text="Statut" prefWidth="100"/>
+                    <TableColumn fx:id="colPrix" text="Prix (DT)" prefWidth="100"/>
+                </columns>
+            </TableView>
+
+            <HBox spacing="15" alignment="CENTER_LEFT" styleClass="card" style="-fx-padding: 15;">
+                <Label text="Total de réservations:" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                <Label fx:id="totalLabel" text="0" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #3b82f6;"/>
+            </HBox>
+
+        </VBox>
+    </center>
+
+</BorderPane>

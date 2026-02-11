@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import java.net.URL?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:id="rootPane"
+            fx:controller="org.example.controllers.UserMenuController"
+            style="-fx-background-color: #f8fafc;">
+
+    <stylesheets>
+        <URL value="@../css/style.css" />
+    </stylesheets>
+
+    <!-- Header -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="header">
+            <Label text="🚌 Transport Tunisien" styleClass="header-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="📝 Mes Réservations" onAction="#showMyReservations" styleClass="button-primary"/>
+            <Button text="Déconnexion" onAction="#handleLogout" styleClass="button-secondary"/>
+        </HBox>
+    </top>
+
+    <!-- Main Content -->
+    <center>
+        <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;">
+            <VBox alignment="CENTER" spacing="40" style="-fx-padding: 50;">
+                
+                <Label text="Choisissez votre moyen de transport" 
+                       style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #1e3a8a;"/>
+
+                <!-- Dynamic container for transport type cards -->
+                <FlowPane fx:id="cardsContainer" hgap="40" vgap="40" alignment="CENTER">
+                    <!-- Cards injected dynamically -->
+                </FlowPane>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

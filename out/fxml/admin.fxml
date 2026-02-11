@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import java.net.URL?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="org.example.controllers.AdminController"
+      spacing="0"
+      style="-fx-background-color: #f8fafc;">
+
+    <stylesheets>
+        <URL value="@../css/style.css" />
+    </stylesheets>
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="20" styleClass="header">
+        <Label text="🔧 Administration Transport" styleClass="header-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Déconnexion" onAction="#handleLogout" styleClass="button-secondary"/>
+    </HBox>
+
+    <!-- Tab Pane -->
+    <TabPane VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE">
+        
+        <!-- Vehicles Management -->
+        <Tab text="📦 Véhicules">
+            <HBox spacing="20" style="-fx-padding: 30;">
+                
+                <!-- Form Card -->
+                <VBox spacing="20" prefWidth="350" styleClass="card" style="-fx-padding: 25;">
+                    <Label text="Détails Véhicule" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1e3a8a;"/>
+                    
+                    <GridPane hgap="10" vgap="15">
+                        <Label text="Type:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <ComboBox fx:id="typeComboBox" promptText="Choisir" 
+                                 GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="200"/>
+
+                        <Label text="Compagnie:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="compagnieField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                        <Label text="Numéro:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                        <TextField fx:id="numeroField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                        <Label text="Capacité:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                        <TextField fx:id="capaciteField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                        <Label text="Prix (DT):" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                        <TextField fx:id="prixField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                    </GridPane>
+
+                    <VBox spacing="10">
+                        <Button text="➕ Ajouter" onAction="#ajouterVehicule" styleClass="button-success" prefWidth="Infinity"/>
+                        <Button text="✏️ Modifier" onAction="#modifierVehicule" styleClass="button-primary" prefWidth="Infinity"/>
+                        <Button text="🗑️ Supprimer" onAction="#supprimerVehicule" styleClass="button-danger" prefWidth="Infinity"/>
+                        <Button text="🔄 Rafraîchir" onAction="#rafraichirVehicules" styleClass="button-secondary" prefWidth="Infinity"/>
+                    </VBox>
+                </VBox>
+
+                <!-- Table List -->
+                <VBox spacing="15" HBox.hgrow="ALWAYS">
+                    <HBox alignment="CENTER_LEFT" spacing="15">
+                        <Label text="Liste des Véhicules" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <ComboBox fx:id="filterTypeComboBox" onAction="#filtrerVehicules" promptText="Filtrer" prefWidth="120"/>
+                    </HBox>
+                    
+                    <TableView fx:id="vehiculeTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colVehiculeId" text="ID" prefWidth="50"/>
+                            <TableColumn fx:id="colVehiculeType" text="Type" prefWidth="100"/>
+                            <TableColumn fx:id="colVehiculeCompagnie" text="Compagnie" prefWidth="150"/>
+                            <TableColumn fx:id="colVehiculeNumero" text="Numéro" prefWidth="100"/>
+                            <TableColumn fx:id="colVehiculeCapacite" text="Capacité" prefWidth="80"/>
+                            <TableColumn fx:id="colVehiculePrix" text="Prix" prefWidth="80"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </HBox>
+        </Tab>
+
+        <!-- Transport Types Management -->
+        <Tab text="🏷️ Catégories">
+            <HBox spacing="20" style="-fx-padding: 30;">
+                
+                <VBox spacing="20" prefWidth="350" styleClass="card" style="-fx-padding: 25;">
+                    <Label text="Nouvelle Catégorie" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1e3a8a;"/>
+                    
+                    <GridPane hgap="10" vgap="15">
+                        <Label text="Nom:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                        <TextField fx:id="typeNomField" GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="200"/>
+
+                        <Label text="Prix Base:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                        <TextField fx:id="typePrixField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    </GridPane>
+
+                    <VBox spacing="10" style="-fx-padding: 10 0 0 0;">
+                        <Button text="➕ Ajouter Type" onAction="#ajouterType" styleClass="button-success" prefWidth="Infinity"/>
+                        <Button text="✏️ Modifier Type" onAction="#modifierType" styleClass="button-primary" prefWidth="Infinity"/>
+                        <Button text="🗑️ Supprimer Type" onAction="#supprimerType" styleClass="button-danger" prefWidth="Infinity"/>
+                    </VBox>
+                </VBox>
+
+                <VBox spacing="15" HBox.hgrow="ALWAYS">
+                    <Label text="Types Disponibles" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+                    <TableView fx:id="typeTable" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colTypeId" text="ID" prefWidth="50"/>
+                            <TableColumn fx:id="colTypeNom" text="Nom" prefWidth="200"/>
+                            <TableColumn fx:id="colTypePrix" text="Prix Base" prefWidth="100"/>
+                        </columns>
+                    </TableView>
+                </VBox>
+            </HBox>
+        </Tab>
+
+    </TabPane>
+
+</VBox>
