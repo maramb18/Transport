@@ -51,26 +51,28 @@ public class TransportListController {
 
     private VBox createSimpleVehiculeCard(BaseVehicule vehicule) {
         VBox card = new VBox(15);
+        card.getStyleClass().add("transport-card");
         card.setAlignment(Pos.CENTER);
-        card.getStyleClass().add("card");
-        card.setPrefSize(280, 250);
-        card.setStyle(card.getStyle() + "-fx-padding: 20;");
+        card.setPrefSize(300, 280);
 
         Label compLabel = new Label(vehicule.getCompagnie());
-        compLabel.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1e3a8a;");
+        compLabel.getStyleClass().add("title-label");
+        compLabel.setStyle("-fx-font-size: 20px;");
 
         Label numLabel = new Label("N° " + vehicule.getNumero());
-        numLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: #64748b;");
+        numLabel.getStyleClass().add("subtitle-label");
 
         Label capLabel = new Label("👥 Capacité: " + vehicule.getCapacite());
-        capLabel.setStyle("-fx-font-size: 14px; -fx-text-fill: #334155;");
+        capLabel.getStyleClass().add("subtitle-label");
+        capLabel.setStyle("-fx-font-weight: bold;");
 
         Label priceLabel = new Label(String.format("%.2f DT", vehicule.getPrix()));
-        priceLabel.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #10b981;");
+        priceLabel.getStyleClass().add("title-label");
+        priceLabel.setStyle("-fx-font-size: 22px; -fx-text-fill: -success-green;");
 
         Button reserveBtn = new Button("Réserver");
         reserveBtn.getStyleClass().add("button-primary");
-        reserveBtn.setPrefWidth(200);
+        reserveBtn.setMaxWidth(Double.MAX_VALUE);
         reserveBtn.setOnAction(e -> handleReservation(vehicule));
 
         card.getChildren().addAll(compLabel, numLabel, capLabel, priceLabel, reserveBtn);

@@ -84,7 +84,7 @@ public class VehiculeService {
             pstmt.setBoolean(5, v.isDisponible());
             pstmt.setInt(6, v.getId());
             pstmt.executeUpdate();
-        } catch (SQLException e) {
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }
@@ -95,25 +95,34 @@ public class VehiculeService {
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, id);
             pstmt.executeUpdate();
-        } catch (SQLException e) {
+        } catch (Exception e) {
             e.printStackTrace();
         }
     }
 
-    private BaseVehicule mapResultSetToVehicule(ResultSet rs) throws SQLException {
-        String type = rs.getString("type");
-        BaseVehicule v = createInstance(type);
-        v.setId(rs.getInt("idVehicule"));
-        v.setType(type);
-        v.setCompagnie(rs.getString("compagnie"));
-        v.setNumero(rs.getString("numero"));
-        v.setCapacite(rs.getInt("capacite"));
-        v.setPrix(rs.getDouble("prix"));
-        v.setDisponible(rs.getBoolean("disponible"));
-        return v;
+    private BaseVehicule mapResultSetToVehicule(ResultSet rs) {
+        try {
+            String type = rs.getString("type");
+            if (type == null)
+                type = "Inconnu";
+            BaseVehicule v = createInstance(type);
+            v.setId(rs.getInt("idVehicule"));
+            v.setType(type);
+            v.setCompagnie(rs.getString("compagnie"));
+            v.setNumero(rs.getString("numero"));
+            v.setCapacite(rs.getInt("capacite"));
+            v.setPrix(rs.getDouble("prix"));
+            v.setDisponible(rs.getBoolean("disponible"));
+            return v;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 
     private BaseVehicule createInstance(String type) {
+        if (type == null)
+            return new GenericVehicule("Inconnu");
         // We can use the concrete classes for known types,
         // and a generic one for others if we want,
         // but for now let's use a Generic class later.

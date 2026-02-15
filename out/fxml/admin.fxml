@@ -17,7 +17,7 @@
 
     <!-- Header -->
     <HBox alignment="CENTER_LEFT" spacing="20" styleClass="header">
-        <Label text="🔧 Administration Transport" styleClass="header-title"/>
+        <Label text="Administration" styleClass="header-title"/>
         <Region HBox.hgrow="ALWAYS"/>
         <Button text="Déconnexion" onAction="#handleLogout" styleClass="button-secondary"/>
     </HBox>

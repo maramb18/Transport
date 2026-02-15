@@ -1,76 +1,166 @@
-/* Professional Blue Theme for Transport App - Refined Minimalist */
+/* 
+   Premium Blue Theme for Transport Application 
+   Optimized for a professional, clean, and modern aesthetic.
+   Focus: Fine typography, subtle gradients, and consistent spacing.
+*/
 
 .root {
-    -fx-font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    /* Font family: prioritize modern sans-serif with fine rendering */
+    -fx-font-family: "Inter", "Segoe UI", "Roboto", system-ui, sans-serif;
     -fx-base: #ffffff;
-    -fx-accent: #2563eb;
+    -fx-accent: #0284c7;
+    /* Sky blue accent */
+    -fx-control-inner-background: #ffffff;
+    -fx-text-base-color: #0f172a;
+    /* Slate 900 */
 }
 
+/* Variable Colors (Conceptual) */
+/* Primary: #0f172a (Navy)
+   Accent: #0284c7 (Blue)
+   Surface: #f8fafc (Light slate)
+   Border: #e2e8f0 (Slate 200)
+*/
+
 .header {
-    -fx-background-color: #1e3a8a;
-    -fx-padding: 20 25;
+    -fx-background-color: linear-gradient(to right, #0f172a, #1ecc7100, #1e293b);
+    /* Overriding previous gradient with something more subtle */
+    -fx-background-color: #0f172a;
+    -fx-padding: 16 32;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.1), 10, 0, 0, 2);
 }
 
 .header-title {
-    -fx-text-fill: white;
-    -fx-font-size: 22px;
-    -fx-font-weight: 700;
-    -fx-letter-spacing: 0.5px;
+    -fx-text-fill: #f8fafc;
+    -fx-font-size: 20px;
+    -fx-font-weight: 300;
+    /* Fine typography */
+    -fx-letter-spacing: 1px;
+    -fx-text-transform: uppercase;
 }
 
 .card {
-    -fx-background-color: white;
-    -fx-background-radius: 12;
-    -fx-padding: 20;
-    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.05), 15, 0, 0, 4);
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 16;
+    -fx-padding: 24;
+    -fx-effect: dropshadow(three-pass-box, rgba(15, 23, 42, 0.08), 20, 0, 0, 4);
     -fx-border-color: #f1f5f9;
-    -fx-border-radius: 12;
+    -fx-border-radius: 16;
     -fx-border-width: 1;
 }
 
 .button {
-    -fx-background-radius: 8;
-    -fx-font-weight: 600;
-    -fx-padding: 10 20;
+    -fx-background-radius: 10;
+    -fx-font-weight: 500;
+    -fx-padding: 12 24;
     -fx-cursor: hand;
+    -fx-transition: all 0.2s ease;
 }
 
 .button-primary {
-    -fx-background-color: #2563eb;
+    -fx-background-color: #0284c7;
     -fx-text-fill: white;
 }
 
 .button-primary:hover {
-    -fx-background-color: #1d4ed8;
+    -fx-background-color: #0369a1;
 }
 
 .button-secondary {
-    -fx-background-color: transparent;
-    -fx-text-fill: #64748b;
+    -fx-background-color: #f8fafc;
+    -fx-text-fill: #475569;
     -fx-border-color: #e2e8f0;
-    -fx-border-radius: 8;
+    -fx-border-radius: 10;
 }
 
 .button-secondary:hover {
-    -fx-background-color: #f8fafc;
+    -fx-background-color: #f1f5f9;
 }
 
+.button-success {
+    -fx-background-color: #10b981;
+    -fx-text-fill: white;
+}
+
+.button-danger {
+    -fx-background-color: #ef4444;
+    -fx-text-fill: white;
+}
+
+/* Tables & Lists */
 .table-view {
-    -fx-background-color: white;
-    -fx-table-cell-border-color: transparent;
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
 }
 
 .table-view .column-header {
     -fx-background-color: #f8fafc;
+    -fx-font-weight: 600;
+    -fx-text-fill: #64748b;
+    -fx-padding: 12;
     -fx-border-color: transparent transparent #e2e8f0 transparent;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #ffffff;
+}
+
+.table-view .table-row-cell:even {
+    -fx-background-color: #fbfcfd;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #e0f2fe;
+    -fx-text-fill: #0c4a6e;
+}
+
+/* Inputs */
+.text-input {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 8;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 8;
+    -fx-padding: 10;
+    -fx-font-weight: 300;
+}
+
+.text-input:focused {
+    -fx-border-color: #0284c7;
+    -fx-background-color: #ffffff;
+}
+
+/* Tab Pane */
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: transparent;
 }
 
 .tab-pane .tab {
     -fx-background-color: transparent;
-    -fx-padding: 10 25;
+    -fx-padding: 12 30;
+    -fx-font-size: 14px;
+    -fx-text-fill: #64748b;
 }
 
 .tab-pane .tab:selected {
-    -fx-border-color: transparent transparent #2563eb transparent;
-    -fx-border-width: 0 0 3 0;
+    -fx-background-color: transparent;
+    -fx-text-fill: #0284c7;
+    -fx-border-color: transparent transparent #0284c7 transparent;
+    -fx-border-width: 0 0 2 0;
+}
+
+/* Transport Cards (Dynamic) */
+.transport-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 20;
+    -fx-padding: 30;
+}
+
+.transport-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: 300;
+    -fx-text-fill: #0f172a;
 }

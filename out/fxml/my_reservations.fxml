@@ -18,7 +18,7 @@
     <top>
         <HBox alignment="CENTER_LEFT" spacing="20" styleClass="header">
             <Button text="← Retour" onAction="#goBack" styleClass="button-secondary"/>
-            <Label text="📝 Mes Réservations" styleClass="header-title"/>
+            <Label text="Mes Réservations" styleClass="header-title"/>
             <Region HBox.hgrow="ALWAYS"/>
             <Button text="Déconnexion" onAction="#handleLogout" styleClass="button-secondary"/>
         </HBox>

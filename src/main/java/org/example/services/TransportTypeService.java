@@ -17,12 +17,15 @@ public class TransportTypeService {
                 Statement stmt = conn.createStatement();
                 ResultSet rs = stmt.executeQuery(sql)) {
             while (rs.next()) {
-                types.add(new TransportType(
-                        rs.getInt("idType"),
-                        rs.getString("nom"),
-                        rs.getDouble("prixDepart")));
+                String nom = rs.getString("nom");
+                if (nom != null) {
+                    types.add(new TransportType(
+                            rs.getInt("idType"),
+                            nom,
+                            rs.getDouble("prixDepart")));
+                }
             }
-        } catch (SQLException e) {
+        } catch (Exception e) {
             e.printStackTrace();
         }
         return types;

@@ -18,7 +18,7 @@
     <!-- Header -->
     <top>
         <HBox alignment="CENTER_LEFT" spacing="20" styleClass="header">
-            <Label text="🚌 Transport Tunisien" styleClass="header-title"/>
+            <Label text="Transport" styleClass="header-title"/>
             <Region HBox.hgrow="ALWAYS"/>
             <Button text="📝 Mes Réservations" onAction="#showMyReservations" styleClass="button-primary"/>
             <Button text="Déconnexion" onAction="#handleLogout" styleClass="button-secondary"/>

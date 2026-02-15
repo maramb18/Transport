@@ -45,16 +45,17 @@ public class UserMenuController {
 
     private VBox createSimpleCard(TransportType type) {
         VBox card = new VBox(20);
+        card.getStyleClass().add("transport-card");
         card.setAlignment(Pos.CENTER);
-        card.setPrefSize(250, 200);
-        card.getStyleClass().add("card");
-        card.setStyle(card.getStyle() + "-fx-cursor: hand;");
+        card.setPrefSize(280, 220);
 
         Label nameLabel = new Label(type.getNom());
-        nameLabel.setStyle("-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1e3a8a;");
+        nameLabel.getStyleClass().add("title-label");
+        nameLabel.setStyle("-fx-font-size: 22px;");
 
-        Label priceLabel = new Label("Dès " + type.getPrixDepart() + " DT");
-        priceLabel.setStyle("-fx-font-size: 16px; -fx-text-fill: #10b981; -fx-font-weight: bold;");
+        Label priceLabel = new Label("À partir de " + type.getPrixDepart() + " DT");
+        priceLabel.getStyleClass().add("subtitle-label");
+        priceLabel.setStyle("-fx-font-weight: bold; -fx-text-fill: -success-green;");
 
         card.getChildren().addAll(nameLabel, priceLabel);
         card.setOnMouseClicked(event -> navigateToTransportList(type.getNom()));
