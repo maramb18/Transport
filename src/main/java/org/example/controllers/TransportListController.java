@@ -27,10 +27,13 @@ import java.net.http.HttpResponse;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.stream.Collectors;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-/** Simplified Transport List Controller. */
+/** Simplified Transport List Controller with City Suggestions. */
 public class TransportListController {
 
     private User currentUser;
@@ -44,13 +47,71 @@ public class TransportListController {
     @FXML
     private FlowPane transportCardsPane;
 
+    private ContextMenu suggestionsMenu = new ContextMenu();
+    private final List<String> tunisianCities = Arrays.asList(
+            "Tunis", "Ariana", "Ben Arous", "Manouba", "Bizerte", "Nabeul", "Hammamet",
+            "Borj Cedria", "Sousse", "Monastir", "Mahdia", "Sfax", "Kairouan", "Kasserine",
+            "Sidi Bouzid", "Gafsa", "Tozeur", "Kebili", "Gabès", "Médenine", "Tataouine",
+            "Béja", "Jendouba", "Le Kef", "Siliana", "Zaghouan");
+
     private VehiculeService vehiculeService = new VehiculeService();
     private ReservationService reservationService = new ReservationService();
     private UserService userService = new UserService();
     private SmartNotifyService notifyService = new SmartNotifyService();
 
+    @FXML
+    public void initialize() {
+        setupCitySuggestions();
+    }
+
     public void setCurrentUser(User user) {
         this.currentUser = user;
+    }
+
+    private void setupCitySuggestions() {
+        if (searchField == null)
+            return;
+
+        searchField.textProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal == null || newVal.isEmpty() || newVal.length() < 1) {
+                suggestionsMenu.hide();
+                return;
+            }
+
+            List<String> filtered = tunisianCities.stream()
+                    .filter(city -> city.toLowerCase().contains(newVal.toLowerCase()))
+                    .limit(5)
+                    .collect(Collectors.toList());
+
+            if (filtered.isEmpty()) {
+                suggestionsMenu.hide();
+            } else {
+                showSuggestions(filtered);
+            }
+        });
+
+        // Hide menu when clicking outside
+        searchField.focusedProperty().addListener((obs, oldFocus, newFocus) -> {
+            if (!newFocus)
+                suggestionsMenu.hide();
+        });
+    }
+
+    private void showSuggestions(List<String> cities) {
+        suggestionsMenu.getItems().clear();
+        for (String city : cities) {
+            MenuItem item = new MenuItem(city);
+            item.setOnAction(e -> {
+                searchField.setText(city);
+                loadVehicules();
+                suggestionsMenu.hide();
+            });
+            suggestionsMenu.getItems().add(item);
+        }
+
+        if (!suggestionsMenu.isShowing()) {
+            suggestionsMenu.show(searchField, javafx.geometry.Side.BOTTOM, 0, 0);
+        }
     }
 
     public void setTransportType(String type) {
@@ -93,19 +154,25 @@ public class TransportListController {
         client.sendAsync(request, HttpResponse.BodyHandlers.ofString())
                 .thenApply(HttpResponse::body)
                 .thenAccept(body -> {
-                    // Simple regex to extract city from JSON: "city":"Tunis"
-                    Pattern pattern = Pattern.compile("\"city\":\"([^\"]+)\"");
-                    Matcher matcher = pattern.matcher(body);
-                    if (matcher.find()) {
-                        String city = matcher.group(1);
+                    // Try exact city first
+                    Pattern cityPattern = Pattern.compile("\"city\":\"([^\"]+)\"");
+                    Matcher cityMatcher = cityPattern.matcher(body);
+
+                    String city = null;
+                    if (cityMatcher.find()) {
+                        city = cityMatcher.group(1);
+                    }
+
+                    if (city != null && !city.isEmpty()) {
+                        final String finalCity = city;
                         javafx.application.Platform.runLater(() -> {
-                            searchField.setText(city);
+                            searchField.setText(finalCity);
                             loadVehicules();
                         });
                     }
                 })
                 .exceptionally(ex -> {
-                    ex.printStackTrace();
+                    System.err.println("Location detection failed: " + ex.getMessage());
                     return null;
                 });
     }
@@ -282,15 +349,4 @@ public class TransportListController {
         }
     }
 
-    @FXML
-    private void handleLogout() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/login.fxml"));
-            Scene scene = new Scene(loader.load(), 1000, 600);
-            Stage stage = (Stage) transportCardsPane.getScene().getWindow();
-            stage.setScene(scene);
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
 }

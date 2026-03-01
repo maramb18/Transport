@@ -61,12 +61,12 @@ public class VehiculeService {
 
     public List<BaseVehicule> listerParVille(String type, String ville) {
         List<BaseVehicule> list = new ArrayList<>();
-        String sql = "SELECT * FROM vehicule WHERE (type = ? OR ? = '') AND (ville LIKE ? OR ? = '')";
+        String sql = "SELECT * FROM vehicule WHERE (type = ? OR ? = '') AND (LOWER(ville) LIKE ? OR ? = '')";
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, type);
             pstmt.setString(2, type);
-            pstmt.setString(3, ville); // Exact match first or empty
+            pstmt.setString(3, "%" + ville.toLowerCase() + "%");
             pstmt.setString(4, ville);
             try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
