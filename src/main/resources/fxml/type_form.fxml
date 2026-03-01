@@ -32,6 +32,12 @@
 
                     <Label text="Prix de base (DT)" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="subtitle-label" style="-fx-font-weight: bold;"/>
                     <TextField fx:id="prixField" promptText="0.00" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Photo illustrative" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="subtitle-label" style="-fx-font-weight: bold;"/>
+                    <HBox spacing="15" alignment="CENTER_LEFT" GridPane.rowIndex="2" GridPane.columnIndex="1">
+                        <Button text="Choisir une image" onAction="#handleChooseImage" styleClass="button-secondary" prefWidth="180"/>
+                        <javafx.scene.image.ImageView fx:id="imagePreview" fitWidth="120" fitHeight="70" preserveRatio="true" style="-fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-background-color: #f1f5f9;"/>
+                    </HBox>
                 </GridPane>
 
                 <HBox spacing="15" alignment="CENTER_RIGHT">

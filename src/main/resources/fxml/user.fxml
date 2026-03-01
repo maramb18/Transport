@@ -14,8 +14,6 @@
         <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-background-color: white; -fx-padding: 15; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 2);">
             <Label text="Transport" style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #667eea;"/>
             <Region HBox.hgrow="ALWAYS"/>
-            <Button text="Déconnexion" onAction="#handleLogout" 
-                    style="-fx-background-color: #95a5a6; -fx-text-fill: white; -fx-padding: 10 20;"/>
         </HBox>
     </top>
 

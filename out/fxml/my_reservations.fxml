@@ -26,9 +26,13 @@
 
     <!-- Reservations Table -->
     <center>
-        <VBox spacing="20" style="-fx-padding: 30;">
+        <VBox spacing="25" style="-fx-padding: 40;">
             
-            <Label text="Vos réservations actives" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1e3a8a;"/>
+            <VBox spacing="5">
+                <Label text="Historique des Réservations" styleClass="title-label"/>
+                <Label text="Consultez le statut de vos demandes de transport" styleClass="subtitle-label"/>
+            </VBox>
+
 
             <TableView fx:id="reservationTable" VBox.vgrow="ALWAYS">
                 <columns>
@@ -40,13 +44,15 @@
                     <TableColumn fx:id="colDate" text="Date Réservation" prefWidth="180"/>
                     <TableColumn fx:id="colStatut" text="Statut" prefWidth="100"/>
                     <TableColumn fx:id="colPrix" text="Prix (DT)" prefWidth="100"/>
+                    <TableColumn fx:id="colActions" text="Actions" prefWidth="200"/>
                 </columns>
             </TableView>
 
-            <HBox spacing="15" alignment="CENTER_LEFT" styleClass="card" style="-fx-padding: 15;">
-                <Label text="Total de réservations:" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
-                <Label fx:id="totalLabel" text="0" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #3b82f6;"/>
+            <HBox spacing="15" alignment="CENTER_LEFT" styleClass="card" style="-fx-padding: 20;">
+                <Label text="Total des réservations enregistrées:" styleClass="subtitle-label" style="-fx-font-weight: bold;"/>
+                <Label fx:id="totalLabel" text="0" styleClass="title-label" style="-fx-font-size: 24px; -fx-text-fill: -primary-blue;"/>
             </HBox>
+
 
         </VBox>
     </center>

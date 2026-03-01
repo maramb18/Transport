@@ -1,6 +1,2 @@
-févr. 12, 2026 12:05:35 AM com.sun.javafx.application.PlatformImpl startup
-WARNING: Unsupported JavaFX configuration: classes were loaded from 'unnamed module @4f8d6002'
-févr. 12, 2026 12:05:37 AM javafx.scene.CssStyleHelper calculateValue
-WARNING: Caught 'java.lang.ClassCastException: class javafx.scene.paint.LinearGradient cannot be cast to class javafx.scene.paint.Color (javafx.scene.paint.LinearGradient and javafx.scene.paint.Color are in unnamed module of loader 'app')' while converting value for '-fx-background-color' from rule '*.text-input' in stylesheet jar:file:/C:/Users/med/.m2/repository/org/openjfx/javafx-controls/17.0.12/javafx-controls-17.0.12-win.jar!/com/sun/javafx/scene/control/skin/modena/modena.bss
-févr. 12, 2026 12:05:37 AM javafx.scene.CssStyleHelper calculateValue
-WARNING: Caught 'java.lang.ClassCastException: class javafx.scene.paint.LinearGradient cannot be cast to class javafx.scene.paint.Color (javafx.scene.paint.LinearGradient and javafx.scene.paint.Color are in unnamed module of loader 'app')' while converting value for '-fx-background-color' from rule '*.text-input' in stylesheet jar:file:/C:/Users/med/.m2/repository/org/openjfx/javafx-controls/17.0.12/javafx-controls-17.0.12-win.jar!/com/sun/javafx/scene/control/skin/modena/modena.bss
+févr. 28, 2026 1:56:59 AM com.sun.javafx.application.PlatformImpl startup
+WARNING: Unsupported JavaFX configuration: classes were loaded from 'unnamed module @7ab2bfe1'

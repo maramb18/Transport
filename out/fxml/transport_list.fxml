@@ -27,8 +27,15 @@
     <!-- Transport Cards -->
     <center>
         <ScrollPane fitToWidth="true" style="-fx-background-color: transparent; -fx-background: transparent;">
-            <FlowPane fx:id="transportCardsPane" hgap="25" vgap="25" style="-fx-padding: 30;" alignment="CENTER"/>
+            <VBox spacing="40" style="-fx-padding: 60 40;" alignment="CENTER">
+                <VBox alignment="CENTER" spacing="10">
+                    <Label fx:id="mainTitleLabel" text="Véhicules Disponibles" styleClass="title-label"/>
+                    <Label text="Choisissez le véhicule qui correspond à votre trajet" styleClass="subtitle-label"/>
+                </VBox>
+                <FlowPane fx:id="transportCardsPane" hgap="35" vgap="35" alignment="CENTER"/>
+            </VBox>
         </ScrollPane>
     </center>
+
 
 </BorderPane>

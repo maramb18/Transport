@@ -7,6 +7,10 @@ CREATE TABLE IF NOT EXISTS vehicule (
     capacite INT NOT NULL,
     prix DECIMAL(10,2) DEFAULT 0,
     disponible BOOLEAN DEFAULT TRUE,
+    image VARCHAR(255),
+    latitude DOUBLE DEFAULT 36.8065,
+    longitude DOUBLE DEFAULT 10.1815,
+    ville VARCHAR(100),
     UNIQUE KEY unique_vehicule (compagnie, numero)
 );
 

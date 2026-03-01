@@ -43,16 +43,40 @@ public class TypeListController {
         VBox card = new VBox(15);
         card.getStyleClass().add("item-card");
 
-        // Header: Icon + Type Name
+        // Header: Image/Icon + Type Name
         HBox header = new HBox(15);
         header.setAlignment(Pos.CENTER_LEFT);
 
-        Region typeIcon = new Region();
-        typeIcon.getStyleClass().addAll("icon", "icon-add");
-        typeIcon.setStyle("-fx-background-color: #2563eb;");
+        StackPane mediaContainer = new StackPane();
+        mediaContainer.getStyleClass().add("card-icon-container");
 
-        StackPane iconCircle = new StackPane(typeIcon);
-        iconCircle.getStyleClass().add("card-icon-container");
+        if (t.getImage() != null && !t.getImage().isEmpty()) {
+            javafx.scene.image.ImageView imgView = new javafx.scene.image.ImageView();
+            imgView.setFitWidth(50);
+            imgView.setFitHeight(50);
+            imgView.setPreserveRatio(true);
+
+            try {
+                String path = "/images/" + t.getImage();
+                java.net.URL res = getClass().getResource(path);
+                if (res != null) {
+                    imgView.setImage(new javafx.scene.image.Image(res.toExternalForm()));
+                } else {
+                    java.io.File file = new java.io.File(t.getImage());
+                    if (file.exists()) {
+                        imgView.setImage(new javafx.scene.image.Image(file.toURI().toString()));
+                    }
+                }
+            } catch (Exception e) {
+                System.err.println("Error loading type image: " + t.getImage());
+            }
+            mediaContainer.getChildren().add(imgView);
+        } else {
+            Region typeIcon = new Region();
+            typeIcon.getStyleClass().addAll("icon", "icon-add");
+            typeIcon.setStyle("-fx-background-color: #2563eb;");
+            mediaContainer.getChildren().add(typeIcon);
+        }
 
         VBox titleBox = new VBox(2);
         Label lblNom = new Label(t.getNom());
@@ -61,7 +85,7 @@ public class TypeListController {
         lblId.getStyleClass().add("card-subtitle");
         titleBox.getChildren().addAll(lblNom, lblId);
 
-        header.getChildren().addAll(iconCircle, titleBox);
+        header.getChildren().addAll(mediaContainer, titleBox);
 
         // Price Section
         VBox priceContainer = new VBox(5);

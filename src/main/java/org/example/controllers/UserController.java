@@ -2,7 +2,6 @@ package org.example.controllers;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
@@ -13,6 +12,7 @@ import org.example.entities.Reservation;
 import org.example.entities.Transport;
 import org.example.entities.User;
 import org.example.services.ReservationService;
+import org.example.services.SmartNotifyService;
 import org.example.services.TransportService;
 
 import java.time.LocalDateTime;
@@ -41,6 +41,7 @@ public class UserController {
 
     private TransportService transportService = new TransportService();
     private ReservationService reservationService = new ReservationService();
+    private SmartNotifyService smartNotifyService = new SmartNotifyService();
 
     @FXML
     public void initialize() {
@@ -168,8 +169,32 @@ public class UserController {
 
         reservationService.ajouter(reservation);
         loadUserReservations();
+
+        // Trigger SmartNotify Confirmation
+        smartNotifyService.sendConfirmationSMS(currentUser, transport, reservation);
+
         showAlert("Succès", "Réservation effectuée avec succès!\n\n" +
                 transport.getType() + " - " + transport.getCompagnie());
+
+        // Visual SMS feedback
+        showSMSAlert(currentUser, transport, reservation);
+    }
+
+    private void showSMSAlert(User user, Transport transport, Reservation reservation) {
+        String dateStr = reservation.getDateReservation().format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("📱 SmartNotify - Nouveau Message");
+        alert.setHeaderText("SMS de confirmation envoyé à " + user.getTelephone());
+        alert.setContentText("Bonjour " + user.getUsername() + ",\n" +
+                "Votre réservation de " + transport.getType() + " (" + transport.getCompagnie() + ") " +
+                "pour le " + dateStr + " est confirmée ! ✅");
+
+        // Add a mobile icon graphic
+        Label mobileIcon = new Label("📱");
+        mobileIcon.setStyle("-fx-font-size: 40px;");
+        alert.setGraphic(mobileIcon);
+
+        alert.show();
     }
 
     private void loadUserReservations() {

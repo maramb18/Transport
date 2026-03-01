@@ -4,6 +4,8 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import org.example.services.ProfessionService;
+import org.example.services.UserService;
 
 import java.io.IOException;
 
@@ -18,6 +20,8 @@ public class TransportApp extends Application {
     }
 
     public static void main(String[] args) {
+        new ProfessionService().seedProfessions();
+        new UserService().ensureSchemaConsistency();
         launch();
     }
 }

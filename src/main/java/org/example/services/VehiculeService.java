@@ -25,6 +25,21 @@ public class VehiculeService {
         return null;
     }
 
+    public BaseVehicule listerParId(int id) {
+        String sql = "SELECT * FROM vehicule WHERE idVehicule = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, id);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                if (rs.next())
+                    return mapResultSetToVehicule(rs);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
+
     public List<BaseVehicule> listerTous() {
         List<BaseVehicule> list = new ArrayList<>();
         String sql = "SELECT * FROM vehicule";
@@ -41,11 +56,18 @@ public class VehiculeService {
     }
 
     public List<BaseVehicule> listerParType(String type) {
+        return listerParVille(type, "");
+    }
+
+    public List<BaseVehicule> listerParVille(String type, String ville) {
         List<BaseVehicule> list = new ArrayList<>();
-        String sql = "SELECT * FROM vehicule WHERE type = ?";
+        String sql = "SELECT * FROM vehicule WHERE (type = ? OR ? = '') AND (ville LIKE ? OR ? = '')";
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, type);
+            pstmt.setString(2, type);
+            pstmt.setString(3, ville); // Exact match first or empty
+            pstmt.setString(4, ville);
             try (ResultSet rs = pstmt.executeQuery()) {
                 while (rs.next()) {
                     list.add(mapResultSetToVehicule(rs));
@@ -58,7 +80,7 @@ public class VehiculeService {
     }
 
     public void ajouter(BaseVehicule v) {
-        String sql = "INSERT INTO vehicule (type, compagnie, numero, capacite, prix, disponible) VALUES (?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO vehicule (type, compagnie, numero, capacite, prix, disponible, image, latitude, longitude, ville) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, v.getType());
@@ -67,6 +89,10 @@ public class VehiculeService {
             pstmt.setInt(4, v.getCapacite());
             pstmt.setDouble(5, v.getPrix());
             pstmt.setBoolean(6, v.isDisponible());
+            pstmt.setString(7, v.getImage());
+            pstmt.setDouble(8, v.getLatitude());
+            pstmt.setDouble(9, v.getLongitude());
+            pstmt.setString(10, v.getVille());
             pstmt.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
@@ -74,7 +100,7 @@ public class VehiculeService {
     }
 
     public void modifier(BaseVehicule v) {
-        String sql = "UPDATE vehicule SET compagnie = ?, numero = ?, capacite = ?, prix = ?, disponible = ? WHERE idVehicule = ?";
+        String sql = "UPDATE vehicule SET compagnie = ?, numero = ?, capacite = ?, prix = ?, disponible = ?, image = ?, latitude = ?, longitude = ?, ville = ? WHERE idVehicule = ?";
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, v.getCompagnie());
@@ -82,9 +108,15 @@ public class VehiculeService {
             pstmt.setInt(3, v.getCapacite());
             pstmt.setDouble(4, v.getPrix());
             pstmt.setBoolean(5, v.isDisponible());
-            pstmt.setInt(6, v.getId());
-            pstmt.executeUpdate();
+            pstmt.setString(6, v.getImage());
+            pstmt.setDouble(7, v.getLatitude());
+            pstmt.setDouble(8, v.getLongitude());
+            pstmt.setString(9, v.getVille());
+            pstmt.setInt(10, v.getId());
+            int rows = pstmt.executeUpdate();
+            System.out.println("Modified vehicle " + v.getId() + " - rows affected: " + rows);
         } catch (Exception e) {
+            System.err.println("Error modifying vehicle: " + e.getMessage());
             e.printStackTrace();
         }
     }
@@ -95,7 +127,21 @@ public class VehiculeService {
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, id);
             pstmt.executeUpdate();
-        } catch (Exception e) {
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /** Met à jour la disponibilité d'un véhicule par son ID. */
+    public void updateDisponibilite(int vehiculeId, boolean disponible) {
+        String sql = "UPDATE vehicule SET disponible = ? WHERE idVehicule = ?";
+        try (Connection conn = DatabaseConnection.getConnection();
+                PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setBoolean(1, disponible);
+            pstmt.setInt(2, vehiculeId);
+            pstmt.executeUpdate();
+            System.out.println("LOG [VehiculeService]: Vehicle " + vehiculeId + " disponibilite = " + disponible);
+        } catch (SQLException e) {
             e.printStackTrace();
         }
     }
@@ -113,6 +159,24 @@ public class VehiculeService {
             v.setCapacite(rs.getInt("capacite"));
             v.setPrix(rs.getDouble("prix"));
             v.setDisponible(rs.getBoolean("disponible"));
+
+            // Null-safe for extra fields
+            try {
+                v.setImage(rs.getString("image"));
+            } catch (SQLException e) {
+            }
+            try {
+                v.setVille(rs.getString("ville"));
+            } catch (SQLException e) {
+            }
+
+            // Null-safe for coordinates
+            try {
+                v.setLatitude(rs.getDouble("latitude"));
+                v.setLongitude(rs.getDouble("longitude"));
+            } catch (SQLException e) {
+            }
+
             return v;
         } catch (Exception e) {
             e.printStackTrace();

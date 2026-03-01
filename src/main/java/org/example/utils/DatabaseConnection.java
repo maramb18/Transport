@@ -13,6 +13,8 @@ public class DatabaseConnection {
         try {
             return DriverManager.getConnection(URL, USER, PASSWORD);
         } catch (Exception e) {
+            System.err.println(
+                    "ERROR: Could not connect to the database. Please ensure MySQL is running on localhost:3306 and the 'transport' database exists.");
             e.printStackTrace();
             return null;
         }

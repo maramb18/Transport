@@ -5,13 +5,12 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Pos;
-import javafx.scene.Scene;
+import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
-import javafx.stage.Stage;
 import org.example.entities.BaseVehicule;
 import org.example.services.VehiculeService;
-
+import org.example.services.TransportTypeService;
 import java.io.IOException;
 import java.util.List;
 
@@ -23,11 +22,37 @@ public class VehiculeListController {
     @FXML
     private ComboBox<String> filterTypeComboBox;
 
+    @FXML
+    private ComboBox<String> sortComboBox;
+
     private VehiculeService vehiculeService = new VehiculeService();
+    private TransportTypeService typeService = new TransportTypeService();
 
     @FXML
     public void initialize() {
+        populateFilterOptions();
+        populateSortOptions();
         rafraichir();
+    }
+
+    private void populateFilterOptions() {
+        List<String> types = typeService.listerNoms();
+        ObservableList<String> options = FXCollections.observableArrayList("Tous les types");
+        options.addAll(types);
+        filterTypeComboBox.setItems(options);
+        filterTypeComboBox.getSelectionModel().select(0);
+    }
+
+    private void populateSortOptions() {
+        if (sortComboBox != null) {
+            sortComboBox.setItems(FXCollections.observableArrayList(
+                    "Défaut",
+                    "Prix (Croissant)",
+                    "Prix (Décroissant)",
+                    "Capacité",
+                    "Compagnie"));
+            sortComboBox.getSelectionModel().select(0);
+        }
     }
 
     public void setFilterItems(ObservableList<String> items) {
@@ -44,6 +69,25 @@ public class VehiculeListController {
             list = vehiculeService.listerTous();
         } else {
             list = vehiculeService.listerParType(typeFilter);
+        }
+
+        // Apply Sorting
+        String sortOption = sortComboBox.getSelectionModel().getSelectedItem();
+        if (sortOption != null) {
+            switch (sortOption) {
+                case "Prix (Croissant)":
+                    list.sort((v1, v2) -> Double.compare(v1.getPrix(), v2.getPrix()));
+                    break;
+                case "Prix (Décroissant)":
+                    list.sort((v1, v2) -> Double.compare(v2.getPrix(), v1.getPrix()));
+                    break;
+                case "Capacité":
+                    list.sort((v1, v2) -> Integer.compare(v2.getCapacite(), v1.getCapacite())); // Higher capacity first
+                    break;
+                case "Compagnie":
+                    list.sort((v1, v2) -> v1.getCompagnie().compareToIgnoreCase(v2.getCompagnie()));
+                    break;
+            }
         }
 
         renderCards(list);
@@ -97,7 +141,16 @@ public class VehiculeListController {
         Label badgeCap = new Label(v.getCapacite() + " Places");
         badgeCap.getStyleClass().add("card-badge");
 
-        infoContainer.getChildren().addAll(badgeId, badgeNum, badgeCap);
+        Label badgeStatus = new Label(v.isDisponible() ? "Disponible" : "Indisponible");
+        badgeStatus.setStyle("-fx-background-color: " + (v.isDisponible() ? "#10b981" : "#ef4444") + "; " +
+                "-fx-text-fill: white; -fx-padding: 4 10; -fx-background-radius: 20; -fx-font-size: 11px; -fx-font-weight: bold;");
+
+        Label badgeVille = new Label(
+                v.getVille() != null && !v.getVille().isEmpty() ? v.getVille() : "Ville non spécifiée");
+        badgeVille.setStyle(
+                "-fx-background-color: #64748b; -fx-text-fill: white; -fx-padding: 4 10; -fx-background-radius: 20; -fx-font-size: 11px; -fx-font-weight: bold;");
+
+        infoContainer.getChildren().addAll(badgeId, badgeNum, badgeCap, badgeStatus, badgeVille);
 
         // Price Section
         HBox priceBox = new HBox(5);
@@ -142,27 +195,26 @@ public class VehiculeListController {
     }
 
     private void loadForm(BaseVehicule v) {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/vehicule_form.fxml"));
-            Scene scene = new Scene(loader.load(), 1000, 700);
-            VehiculeFormController controller = loader.getController();
-            controller.setVehicule(v);
-            Stage stage = (Stage) cardsContainer.getScene().getWindow();
-            stage.setScene(scene);
-        } catch (IOException e) {
-            e.printStackTrace();
+        MainShellController shell = MainShellController.getInstance();
+        if (shell != null) {
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/vehicule_form.fxml"));
+                Parent view = loader.load();
+                VehiculeFormController controller = loader.getController();
+                controller.setVehicule(v);
+                shell.getContentArea().getChildren().setAll(view);
+                shell.updateActiveButton(shell.getBtnFleet());
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
     }
 
     @FXML
     private void goBack() {
-        try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/admin.fxml"));
-            Scene scene = new Scene(loader.load(), 1000, 600);
-            Stage stage = (Stage) cardsContainer.getScene().getWindow();
-            stage.setScene(scene);
-        } catch (IOException e) {
-            e.printStackTrace();
+        MainShellController shell = MainShellController.getInstance();
+        if (shell != null) {
+            shell.loadView("/fxml/admin.fxml", shell.getBtnDashboard());
         }
     }
 }

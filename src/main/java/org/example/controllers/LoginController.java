@@ -31,8 +31,20 @@ public class LoginController {
         String username = usernameField.getText();
         String password = passwordField.getText();
 
-        if (username.isEmpty() || password.isEmpty()) {
+        if (username.trim().isEmpty() || password.trim().isEmpty()) {
             errorLabel.setText("Veuillez remplir tous les champs");
+            errorLabel.setVisible(true);
+            return;
+        }
+
+        if (username.length() > 50) {
+            errorLabel.setText("Nom d'utilisateur trop long (max 50)");
+            errorLabel.setVisible(true);
+            return;
+        }
+
+        if (password.length() > 100) {
+            errorLabel.setText("Mot de passe trop long (max 100)");
             errorLabel.setVisible(true);
             return;
         }
@@ -41,24 +53,18 @@ public class LoginController {
 
         if (user != null) {
             try {
-                String fxml = user.isAdmin() ? "/fxml/admin.fxml" : "/fxml/user_menu.fxml";
-                FXMLLoader loader = new FXMLLoader(getClass().getResource(fxml));
-                Scene scene = new Scene(loader.load(), 1000, 600);
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/main_shell.fxml"));
+                Scene scene = new Scene(loader.load(), 1200, 800);
 
-                // Pass user to controller
-                if (user.isAdmin()) {
-                    AdminController controller = loader.getController();
-                    controller.setCurrentUser(user);
-                } else {
-                    UserMenuController controller = loader.getController();
-                    controller.setCurrentUser(user);
-                }
+                MainShellController controller = loader.getController();
+                controller.setCurrentUser(user);
 
                 Stage stage = (Stage) usernameField.getScene().getWindow();
                 stage.setScene(scene);
+                stage.centerOnScreen();
             } catch (Exception e) {
                 e.printStackTrace();
-                showAlert("Erreur", "Impossible de charger l'interface");
+                showAlert("Erreur", "Chargement de l'interface échoué");
             }
         } else {
             errorLabel.setText("Identifiants incorrects");

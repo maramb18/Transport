@@ -6,15 +6,22 @@ public class User {
     private String username;
     private String password;
     private String role; // "USER" or "ADMIN"
+    private int idProfession;
+    private String telephone;
+    private String email;
 
     public User() {
     }
 
-    public User(int idUser, String username, String password, String role) {
+    public User(int idUser, String username, String password, String role, int idProfession, String telephone,
+            String email) {
         this.idUser = idUser;
         this.username = username;
         this.password = password;
         this.role = role;
+        this.idProfession = idProfession;
+        this.telephone = telephone;
+        this.email = email;
     }
 
     public int getIdUser() {
@@ -51,5 +58,29 @@ public class User {
 
     public boolean isAdmin() {
         return "ADMIN".equals(role);
+    }
+
+    public int getIdProfession() {
+        return idProfession;
+    }
+
+    public void setIdProfession(int idProfession) {
+        this.idProfession = idProfession;
+    }
+
+    public String getTelephone() {
+        return telephone;
+    }
+
+    public void setTelephone(String telephone) {
+        this.telephone = telephone;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 }

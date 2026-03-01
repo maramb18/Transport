@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
 <?import java.net.URL?>
 
 <VBox xmlns="http://javafx.com/javafx"
@@ -41,6 +42,19 @@
 
                     <Label text="Tarif (DT)" GridPane.rowIndex="4" GridPane.columnIndex="0" styleClass="subtitle-label" style="-fx-font-weight: bold;"/>
                     <TextField fx:id="prixField" promptText="0.00" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                    <Label text="Photo du véhicule" GridPane.rowIndex="5" GridPane.columnIndex="0" styleClass="subtitle-label" style="-fx-font-weight: bold;"/>
+                    <HBox spacing="15" alignment="CENTER_LEFT" GridPane.rowIndex="5" GridPane.columnIndex="1">
+                        <Button text="Choisir une image" onAction="#handleChooseImage" styleClass="button-secondary" prefWidth="180"/>
+                        <ImageView fx:id="imagePreview" fitWidth="120" fitHeight="70" preserveRatio="true" style="-fx-border-color: #cbd5e1; -fx-border-width: 1; -fx-background-color: #f1f5f9;"/>
+                    </HBox>
+
+                    <Label text="Disponible" GridPane.rowIndex="6" GridPane.columnIndex="0" styleClass="subtitle-label" style="-fx-font-weight: bold;"/>
+                    <CheckBox fx:id="disponibleCheckBox" selected="true" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                    <Label text="Ville" GridPane.rowIndex="7" GridPane.columnIndex="0" styleClass="subtitle-label" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="villeField" promptText="ex: Tunis, Sousse..." GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
                 </GridPane>
 
                 <HBox spacing="15" alignment="CENTER_RIGHT">

@@ -9,6 +9,21 @@ CREATE TABLE IF NOT EXISTS user (
     role VARCHAR(20) NOT NULL
 );
 
+-- Note: The 'vehicule' table is assumed to exist with the following structure:
+-- CREATE TABLE IF NOT EXISTS vehicule (
+--     idVehicule INT PRIMARY KEY AUTO_INCREMENT,
+--     type VARCHAR(50),
+--     compagnie VARCHAR(100),
+--     numero VARCHAR(20),
+--     capacite INT,
+--     prix DOUBLE,
+--     disponible BOOLEAN,
+--     image VARCHAR(255),
+--     latitude DOUBLE,
+--     longitude DOUBLE,
+--     ville VARCHAR(100) -- Added
+-- );
+
 -- Create Reservation table
 CREATE TABLE IF NOT EXISTS reservation (
     idReservation INT PRIMARY KEY AUTO_INCREMENT,

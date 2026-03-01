@@ -6,6 +6,8 @@ public class TransportType {
     private String nom;
     private double prixDepart;
 
+    private String image;
+
     public TransportType() {
     }
 
@@ -13,6 +15,21 @@ public class TransportType {
         this.idType = idType;
         this.nom = nom;
         this.prixDepart = prixDepart;
+    }
+
+    public TransportType(int idType, String nom, double prixDepart, String image) {
+        this.idType = idType;
+        this.nom = nom;
+        this.prixDepart = prixDepart;
+        this.image = image;
+    }
+
+    public String getImage() {
+        return image;
+    }
+
+    public void setImage(String image) {
+        this.image = image;
     }
 
     public int getIdType() {

@@ -19,8 +19,7 @@
     <VBox alignment="CENTER" spacing="30" maxWidth="450" styleClass="card">
         
         <VBox alignment="CENTER" spacing="5">
-            <Label text="TRAVEL" styleClass="title-label" style="-fx-text-fill: -primary-blue;"/>
-            <Label text="Plateforme de Transport Premium" styleClass="subtitle-label"/>
+            <Label text="Transport" styleClass="title-label" style="-fx-text-fill: -primary-blue;"/>
         </VBox>
         
         <VBox spacing="20">

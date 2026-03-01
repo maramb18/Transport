@@ -20,39 +20,43 @@
             <Button text="← Retour" onAction="#goBack" styleClass="button-secondary"/>
             <Label text="Mes Réservations" styleClass="header-title"/>
             <Region HBox.hgrow="ALWAYS"/>
-            <Button text="Déconnexion" onAction="#handleLogout" styleClass="button-secondary"/>
         </HBox>
     </top>
 
     <!-- Reservations Table -->
     <center>
-        <VBox spacing="25" style="-fx-padding: 40;">
+        <VBox spacing="30" style="-fx-padding: 40;">
             
-            <VBox spacing="5">
-                <Label text="Historique des Réservations" styleClass="title-label"/>
-                <Label text="Consultez le statut de vos demandes de transport" styleClass="subtitle-label"/>
-            </VBox>
-
-
-            <TableView fx:id="reservationTable" VBox.vgrow="ALWAYS">
-                <columns>
-                    <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
-                    <TableColumn fx:id="colType" text="Type" prefWidth="100"/>
-                    <TableColumn fx:id="colCompagnie" text="Compagnie" prefWidth="180"/>
-                    <TableColumn fx:id="colNumero" text="Numéro" prefWidth="120"/>
-                    <TableColumn fx:id="colCapacite" text="Capacité" prefWidth="80"/>
-                    <TableColumn fx:id="colDate" text="Date Réservation" prefWidth="180"/>
-                    <TableColumn fx:id="colStatut" text="Statut" prefWidth="100"/>
-                    <TableColumn fx:id="colPrix" text="Prix (DT)" prefWidth="100"/>
-                </columns>
-            </TableView>
-
-            <HBox spacing="15" alignment="CENTER_LEFT" styleClass="card" style="-fx-padding: 20;">
-                <Label text="Total des réservations enregistrées:" styleClass="subtitle-label" style="-fx-font-weight: bold;"/>
-                <Label fx:id="totalLabel" text="0" styleClass="title-label" style="-fx-font-size: 24px; -fx-text-fill: -primary-blue;"/>
+            <HBox alignment="BOTTOM_LEFT" spacing="20">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label text="Mes Réservations" styleClass="title-label"/>
+                    <Label text="Gérez vos prochaines mobilités en un coup d'œil" styleClass="subtitle-label"/>
+                </VBox>
+                <HBox spacing="10" alignment="BOTTOM_RIGHT" styleClass="card" style="-fx-padding: 15 25; -fx-background-radius: 15;">
+                    <VBox alignment="CENTER_LEFT">
+                        <Label text="Total" style="-fx-font-size: 11px; -fx-text-fill: -slate-500; -fx-font-weight: 800; -fx-text-transform: uppercase;"/>
+                        <Label fx:id="totalLabel" text="0" style="-fx-font-size: 24px; -fx-text-fill: -primary-blue; -fx-font-weight: 900;"/>
+                    </VBox>
+                </HBox>
             </HBox>
 
-
+            <StackPane VBox.vgrow="ALWAYS" styleClass="card" style="-fx-padding: 0; -fx-background-radius: 20; -fx-overflow: hidden;">
+                <TableView fx:id="reservationTable" styleClass="modern-table, reservation-table">
+                    <columns>
+                        <TableColumn fx:id="colId" text="Ref" minWidth="60" prefWidth="70"/>
+                        <TableColumn fx:id="colType" text="Service" minWidth="100" prefWidth="120"/>
+                        <TableColumn fx:id="colCompagnie" text="Compagnie" minWidth="150" prefWidth="180"/>
+                        <TableColumn fx:id="colNumero" text="Véhicule" minWidth="120" prefWidth="140"/>
+                        <TableColumn fx:id="colDate" text="Date &amp; Heure" minWidth="160" prefWidth="190"/>
+                        <TableColumn fx:id="colStatut" text="État" minWidth="120" prefWidth="130"/>
+                        <TableColumn fx:id="colPrix" text="Tarif" minWidth="90" prefWidth="110"/>
+                        <TableColumn fx:id="colActions" text="Gestion" minWidth="240" prefWidth="260"/>
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="UNCONSTRAINED_RESIZE_POLICY" />
+                    </columnResizePolicy>
+                </TableView>
+            </StackPane>
         </VBox>
     </center>
 

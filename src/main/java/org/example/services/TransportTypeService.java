@@ -22,7 +22,8 @@ public class TransportTypeService {
                     types.add(new TransportType(
                             rs.getInt("idType"),
                             nom,
-                            rs.getDouble("prixDepart")));
+                            rs.getDouble("prix_depart"),
+                            rs.getString("image")));
                 }
             }
         } catch (Exception e) {
@@ -32,11 +33,12 @@ public class TransportTypeService {
     }
 
     public void ajouter(TransportType type) {
-        String sql = "INSERT INTO transport_type (nom, prixDepart) VALUES (?, ?)";
+        String sql = "INSERT INTO transport_type (nom, prix_depart, image) VALUES (?, ?, ?)";
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, type.getNom());
             pstmt.setDouble(2, type.getPrixDepart());
+            pstmt.setString(3, type.getImage());
             pstmt.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
@@ -44,12 +46,13 @@ public class TransportTypeService {
     }
 
     public void modifier(TransportType type) {
-        String sql = "UPDATE transport_type SET nom = ?, prixDepart = ? WHERE idType = ?";
+        String sql = "UPDATE transport_type SET nom = ?, prix_depart = ?, image = ? WHERE idType = ?";
         try (Connection conn = DatabaseConnection.getConnection();
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, type.getNom());
             pstmt.setDouble(2, type.getPrixDepart());
-            pstmt.setInt(3, type.getIdType());
+            pstmt.setString(3, type.getImage());
+            pstmt.setInt(4, type.getIdType());
             pstmt.executeUpdate();
         } catch (SQLException e) {
             e.printStackTrace();
@@ -65,5 +68,13 @@ public class TransportTypeService {
         } catch (SQLException e) {
             e.printStackTrace();
         }
+    }
+
+    public List<String> listerNoms() {
+        List<String> noms = new ArrayList<>();
+        for (TransportType t : lister()) {
+            noms.add(t.getNom());
+        }
+        return noms;
     }
 }
